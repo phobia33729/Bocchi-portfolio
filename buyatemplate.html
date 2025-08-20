@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Templates Marketplace 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-pink: #ffb3d9;
+            --soft-pink: #ffe4f0;
+            --light-pink: #fff0f8;
+            --accent-pink: #ff80cc;
+            --dark-pink: #cc5599;
+            --white: #ffffff;
+            --shadow: rgba(255, 179, 217, 0.3);
+            --text-dark: #4a4a4a;
+            --success-green: #2ed573;
+            --warning-orange: #ffa726;
+            --error-red: #ff4757;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--soft-pink) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 24px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-30px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .premium-badge {
+            background: linear-gradient(45deg, gold, #ffd700);
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* User Account */
+        .user-account {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--dark-pink);
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .balance {
+            background: var(--success-green);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Cart */
+        .cart-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 15px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--dark-pink);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .cart-count {
+            background: var(--accent-pink);
+            color: var(--white);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-pink);
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: var(--dark-pink);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary-pink);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Templates grid */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .template-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid var(--soft-pink);
+            position: relative;
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px var(--shadow);
+        }
+
+        .template-preview {
+            height: 220px;
+            background: linear-gradient(45deg, var(--soft-pink), var(--light-pink));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--accent-pink);
+        }
+
+        .paywall-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .template-info {
+            padding: 25px;
+        }
+
+        .template-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .template-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--dark-pink);
+            margin-bottom: 5px;
+        }
+
+        .template-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+        }
+
+        .template-description {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--success-green), #1dd1a1);
+            color: var(--white);
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 213, 115, 0.3);
+        }
+
+        .buy-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Payment Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            animation: modalShow 0.3s ease;
+        }
+
+        @keyframes modalShow {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .payment-form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-pink);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 10px var(--shadow);
+        }
+
+        .card-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .card-row .form-group {
+            flex: 1;
+        }
+
+        .payment-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--success-green), #1dd1a1);
+            color: var(--white);
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(46, 213, 115, 0.3);
+        }
+
+        .payment-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method.active {
+            border-color: var(--accent-pink);
+            background: var(--light-pink);
+        }
+
+        /* Success/Error Messages */
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Purchased Templates */
+        .purchased-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success-green);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .download-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+            color: var(--white);
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .templates-grid { grid-template-columns: 1fr; gap: 20px; }
+            .nav { gap: 8px; }
+            .nav-btn { padding: 8px 16px; font-size: 0.9rem; }
+            .card-row { flex-direction: column; }
+            .payment-methods { flex-direction: column; }
+            .user-account, .cart-indicator { position: relative; margin: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-element" style="top: 10%; left: 5%; animation-delay: 0s;">💎</div>
+    <div class="floating-element" style="top: 20%; right: 8%; animation-delay: -1s;">✨</div>
+    <div class="floating-element" style="top: 60%; left: 3%; animation-delay: -2s;">🎨</div>
+    <div class="floating-element" style="bottom: 15%; right: 5%; animation-delay: -3s;">💖</div>
+
+    <!-- User Account -->
+    <div class="user-account" onclick="showAccountModal()">
+        👤 <span id="username">Guest</span>
+        <div class="balance">💰 $<span id="userBalance">0.00</span></div>
+    </div>
+
+    <!-- Cart Indicator -->
+    <div class="cart-indicator" onclick="openCart()">
+        🛍️ Cart
+        <span class="cart-count" id="cartCount">0</span>
+        <span id="cartTotal">$0</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>💖 Premium Templates Store</h1>
+        <p>Professional templates for your next project</p>
+        <div class="premium-badge">🏆 Premium Marketplace</div>
+    </header>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <a href="#" class="nav-btn active" onclick="filterTemplates('all')">🌟 All Templates</a>
+            <a href="#" class="nav-btn" onclick="filterTemplates('website')">🌐 Websites</a>
+            <a href="#" class="nav-btn" onclick="filterTemplates('dashboard')">📊 Dashboards</a>
+            <a href="#" class="nav-btn" onclick="filterTemplates('ecommerce')">🛒 E-commerce</a>
+        </nav>
+
+        <!-- Templates Grid -->
+        <div class="templates-grid" id="templatesGrid">
+            <!-- Templates will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePaymentModal()">×</button>
+            <h2 style="color: var(--dark-pink); margin-bottom: 20px;">💳 Secure Payment</h2>
+            
+            <div class="message" id="paymentMessage"></div>
+            
+            <div id="paymentDetails">
+                <div style="background: var(--light-pink); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                    <h3 style="color: var(--dark-pink);" id="templateToBuy">Template Name</h3>
+                    <p style="color: var(--text-dark); margin: 5px 0;" id="templateDescription">Template description</p>
+                    <div style="font-size: 1.5rem; font-weight: 600; color: var(--accent-pink);" id="templatePrice">$0</div>
+                </div>
+
+                <div class="payment-methods">
+                    <div class="payment-method active" onclick="selectPaymentMethod('card')" id="cardMethod">
+                        💳<br><small>Credit Card</small>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('paypal')" id="paypalMethod">
+                        🅿️<br><small>PayPal</small>
+                    </div>
+                    <div class="payment-method" onclick="selectPaymentMethod('crypto')" id="cryptoMethod">
+                        ₿<br><small>Crypto</small>
+                    </div>
+                </div>
+
+                <form class="payment-form" id="cardForm">
+                    <div class="form-group">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" class="form-input" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="card-row">
+                        <div class="form-group">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-input" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-input" id="cvv" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Cardholder Name</label>
+                        <input type="text" class="form-input" id="cardholderName" placeholder="John Doe">
+                    </div>
+                </form>
+
+                <form class="payment-form" id="paypalForm" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">PayPal Email</label>
+                        <input type="email" class="form-input" id="paypalEmail" placeholder="your@email.com">
+                    </div>
+                </form>
+
+                <form class="payment-form" id="cryptoForm" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Wallet Address</label>
+                        <input type="text" class="form-input" id="walletAddress" placeholder="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Cryptocurrency</label>
+                        <select class="form-select" id="cryptoType">
+                            <option>Bitcoin (BTC)</option>
+                            <option>Ethereum (ETH)</option>
+                            <option>Litecoin (LTC)</option>
+                        </select>
+                    </div>
+                </form>
+
+                <button class="payment-btn" onclick="processPayment()" id="paymentBtn">
+                    <div class="loading-spinner" id="loadingSpinner"></div>
+                    <span id="paymentBtnText">💳 Complete Payment</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div class="modal" id="accountModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAccountModal()">×</button>
+            <h2 style="color: var(--dark-pink); margin-bottom: 20px;">👤 Account Management</h2>
+            
+            <div class="form-group">
+                <label class="form-label">Add Funds to Wallet</label>
+                <input type="number" class="form-input" id="addFunds" placeholder="Enter amount" min="1" step="0.01">
+                <button class="payment-btn" onclick="addFunds()" style="margin-top: 10px;">💰 Add Funds</button>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--dark-pink); margin-bottom: 15px;">📋 Purchased Templates</h3>
+                <div id="purchasedList">
+                    <!-- Purchased templates will be listed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+         alert("this page is under development, please check back later for updates! 💖");
+
+
+        // Application State
+        let templates = [
+            {
+                id: 1,
+                name: "Premium Portfolio Pro",
+                category: "website",
+                price: 49.99,
+                description: "Professional portfolio template with advanced animations and responsive design.",
+                icon: "💼",
+                purchased: false
+            },
+            {
+                id: 2,
+                name: "E-commerce Elite",
+                category: "ecommerce",
+                price: 79.99,
+                description: "Complete e-commerce solution with payment integration and admin panel.",
+                icon: "🛒",
+                purchased: false
+            },
+            {
+                id: 3,
+                name: "Dashboard Deluxe",
+                category: "dashboard",
+                price: 59.99,
+                description: "Modern admin dashboard with real-time analytics and beautiful charts.",
+                icon: "📊",
+                purchased: false
+            },
+            {
+                id: 4,
+                name: "Landing Master",
+                category: "website",
+                price: 39.99,
+                description: "High-converting landing page template with A/B testing features.",
+                icon: "🚀",
+                purchased: false
+            },
+            {
+                id: 5,
+                name: "Blog Beauty",
+                category: "website",
+                price: 29.99,
+                description: "Elegant blog template with SEO optimization and social media integration.",
+                icon: "📝",
+                purchased: false
+            },
+            {
+                id: 6,
+                name: "Shop Spectacular",
+                category: "ecommerce",
+                price: 69.99,
+                description: "Fashion e-commerce template with advanced product filtering and wishlist.",
+                icon: "👗",
+                purchased: false
+            }
+        ];
+
+        let userAccount = {
+            username: "mr. unknown",
+           
+            purchasedTemplates: []
+        };
+
+        let currentFilter = 'all';
+        let currentTemplate = null;
+        let currentPaymentMethod = 'card';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserDisplay();
+            renderTemplates();
+            setupPaymentFormValidation();
+        });
+
+        // Update user display
+        function updateUserDisplay() {
+            document.getElementById('username').textContent = userAccount.username;
+            document.getElementById('userBalance').textContent = userAccount.balance.toFixed(2);
+        }
+
+        // Filter templates
+        function filterTemplates(category) {
+            currentFilter = category;
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderTemplates();
+        }
+
+        // Render templates
+        function renderTemplates() {
+            const grid = document.getElementById('templatesGrid');
+            const filteredTemplates = currentFilter === 'all' 
+                ? templates 
+                : templates.filter(t => t.category === currentFilter);
+
+            grid.innerHTML = filteredTemplates.map(template => `
+                <div class="template-card">
+                    ${template.purchased ? '<div class="purchased-badge">✅ Owned</div>' : ''}
+                    <div class="template-preview">
+                        ${!template.purchased ? '<div class="paywall-overlay">🔒 Preview Locked</div>' : ''}
+                        <span>${template.icon}</span>
+                    </div>
+                    <div class="template-info">
+                        <div class="template-header">
+                            <div>
+                                <h3 class="template-title">${template.name}</h3>
+                            </div>
+                            <div class="template-price">$${template.price}</div>
+                        </div>
+                        <p class="template-description">${template.description}</p>
+                        ${template.purchased 
+                            ? '<button class="download-btn" onclick="downloadTemplate(' + template.id + ')">📥 Download Template</button>'
+                            : '<button class="buy-btn" onclick="buyTemplate(' + template.id + ')">💳 Purchase Now</button>'
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Buy template
+        function buyTemplate(templateId) {
+            currentTemplate = templates.find(t => t.id === templateId);
+            if (!currentTemplate) return;
+
+            // Update payment modal
+            document.getElementById('templateToBuy').textContent = currentTemplate.name;
+            document.getElementById('templateDescription').textContent = currentTemplate.description;
+            document.getElementById('templatePrice').textContent = `$${currentTemplate.price}`;
+
+            // Check if user has sufficient funds
+            if (userAccount.balance < currentTemplate.price) {
+                showMessage('error', `❌ Insufficient funds! You need $${(currentTemplate.price - userAccount.balance).toFixed(2)} more.`);
+                return;
+            }
+
+            // Show payment modal
+            document.getElementById('paymentModal').classList.add('show');
+        }
+
+        // Select payment method
+        function selectPaymentMethod(method) {
+            currentPaymentMethod = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+            document.getElementById(method + 'Method').classList.add('active');
+            
+            // Show/hide forms
+            document.querySelectorAll('.payment-form').forEach(f => f.style.display = 'none');
+            document.getElementById(method + 'Form').style.display = 'block';
+            
+            // Update button text
+            const btnText = {
+                'card': '💳 Pay with Card',
+                'paypal': '🅿️ Pay with PayPal', 
+                'crypto': '₿ Pay with Crypto'
+            };
+            document.getElementById('paymentBtnText').textContent = btnText[method];
+        }
+
+        // Process payment
+        async function processPayment() {
+            if (!currentTemplate) return;
+
+            // Validate form
+            if (!validatePaymentForm()) {
+                showMessage('error', '❌ Please fill in all required fields correctly.');
+                return;
+            }
+
+            // Show loading
+            const btn = document.getElementById('paymentBtn');
+            const spinner = document.getElementById('loadingSpinner');
+            const btnText = document.getElementById('paymentBtnText');
+            
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+            btnText.textContent = 'Processing...';
+
+            // Simulate payment processing
+            await new Promise(resolve => setTimeout(resolve, 3000));
+
+            // Simulate payment success/failure (90% success rate)
+            const paymentSuccess = Math.random() > 0.1;
+
+            if (paymentSuccess) {
+                // Deduct funds
+                userAccount.balance -= currentTemplate.price;
+                
+                // Mark template as purchased
+                currentTemplate.purchased = true;
+                userAccount.purchasedTemplates.push(currentTemplate.id);
+                
+                // Update display
+                updateUserDisplay();
+                renderTemplates();
+                
+                // Show success
+                showMessage('success', `🎉 Payment successful! ${currentTemplate.name} is now yours!`);
+                
+                // Close modal after delay
+                setTimeout(() => {
+                    closePaymentModal();
+                }, 2000);
+                
+            } else {
+                showMessage('error', '❌ Payment failed. Please try again or use a different payment method.');
+            }
+
+            // Reset button
+            btn.disabled = false;
+            spinner.style.display = 'none';
+            btnText.textContent = currentPaymentMethod === 'card' ? '💳 Pay with Card' : 
+                                 currentPaymentMethod === 'paypal' ? '🅿️ Pay with PayPal' : '₿ Pay with Crypto';
+        }
+
+        // Validate payment form
+        function validatePaymentForm() {
+            switch(currentPaymentMethod) {
+                case 'card':
+                    const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                    const expiry = document.getElementById('expiryDate').value;
+                    const cvv = document.getElementById('cvv').value;
+                    const cardholderName = document.getElementById('cardholderName').value;
+                    
+                    return cardNumber.length === 16 && 
+                           expiry.match(/^\d{2}\/\d{2}$/) && 
+                           cvv.length >= 3 && 
+                           cardholderName.trim().length > 0;
+                           
+                case 'paypal':
+                    const email = document.getElementById('paypalEmail').value;
+                    return email.includes('@') && email.includes('.');
+                    
+                case 'crypto':
+                    const wallet = document.getElementById('walletAddress').value;
+                    return wallet.length > 20;
+                    
+                default:
+                    return false;
+            }
+        }
+
+        // Setup payment form validation
+        function setupPaymentFormValidation() {
+            // Card number formatting
+            document.getElementById('cardNumber').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+                value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+                e.target.value = value;
+            });
+
+            // Expiry date formatting
+            document.getElementById('expiryDate').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+            });
+
+            // CVV validation
+            document.getElementById('cvv').addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+        }
+
+        // Download template
+        function downloadTemplate(templateId) {
+            const template = templates.find(t => t.id === templateId);
+            if (!template || !template.purchased) {
+                showNotification('❌ Template not found or not purchased!');
+                return;
+            }
+
+            // Simulate download
+            showNotification(`📥 Downloading ${template.name}...`);
+            
+            // Create a fake download
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(`Template: ${template.name}\nThank you for your purchase!\n\nThis is a demo download.`);
+                link.download = `${template.name.replace(/\s+/g, '_')}_template.txt`;
+                link.click();
+                showNotification(`✅ ${template.name} downloaded successfully!`);
+            }, 1500);
+        }
+
+        // Add funds to account
+        function addFunds() {
+            const amount = parseFloat(document.getElementById('addFunds').value);
+            if (!amount || amount <= 0) {
+                showNotification('❌ Please enter a valid amount!');
+                return;
+            }
+
+            if (amount > 1000) {
+                showNotification('❌ Maximum amount is $1000 per transaction!');
+                return;
+            }
+
+            // Simulate adding funds
+            userAccount.balance += amount;
+            updateUserDisplay();
+            document.getElementById('addFunds').value = '';
+            showNotification(`✅ ${amount.toFixed(2)} added to your account!`);
+        }
+
+        // Show account modal
+        function showAccountModal() {
+            updatePurchasedList();
+            document.getElementById('accountModal').classList.add('show');
+        }
+
+        // Close account modal
+        function closeAccountModal() {
+            document.getElementById('accountModal').classList.remove('show');
+        }
+
+        // Update purchased list
+        function updatePurchasedList() {
+            const purchasedList = document.getElementById('purchasedList');
+            const purchased = templates.filter(t => t.purchased);
+            
+            if (purchased.length === 0) {
+                purchasedList.innerHTML = '<p style="color: var(--text-dark); text-align: center; padding: 20px;">No templates purchased yet 🛒</p>';
+            } else {
+                purchasedList.innerHTML = purchased.map(template => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--light-pink); border-radius: 10px; margin-bottom: 10px;">
+                        <div>
+                            <h4 style="color: var(--dark-pink); margin-bottom: 5px;">${template.name}</h4>
+                            <p style="color: var(--text-dark); font-size: 0.9rem;">Purchased for ${template.price}</p>
+                        </div>
+                        <button class="download-btn" onclick="downloadTemplate(${template.id})" style="width: auto; margin: 0;">📥 Download</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('show');
+            currentTemplate = null;
+            clearPaymentMessage();
+        }
+
+        // Show message in payment modal
+        function showMessage(type, text) {
+            const messageEl = document.getElementById('paymentMessage');
+            messageEl.className = `message ${type} show`;
+            messageEl.textContent = text;
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                clearPaymentMessage();
+            }, 5000);
+        }
+
+        // Clear payment message
+        function clearPaymentMessage() {
+            const messageEl = document.getElementById('paymentMessage');
+            messageEl.classList.remove('show');
+            setTimeout(() => {
+                messageEl.className = 'message';
+                messageEl.textContent = '';
+            }, 300);
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--white);
+                color: var(--dark-pink);
+                padding: 15px 25px;
+                border-radius: 15px;
+                box-shadow: 0 10px 25px var(--shadow);
+                z-index: 3000;
+                font-weight: 500;
+                border: 2px solid var(--primary-pink);
+                animation: slideDown 0.3s ease;
+                max-width: 400px;
+                text-align: center;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // Cart functionality (simplified for demo)
+        function openCart() {
+            showNotification('🛍️ Cart functionality - Add templates to cart before purchasing!');
+        }
+
+        // Close modals on outside click
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                if (e.target.id === 'paymentModal') {
+                    closePaymentModal();
+                } else if (e.target.id === 'accountModal') {
+                    closeAccountModal();
+                }
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePaymentModal();
+                closeAccountModal();
+            }
+        });
+
+        // Prevent form submission on Enter
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.target.classList.contains('form-input')) {
+                e.preventDefault();
+                if (document.getElementById('paymentModal').classList.contains('show')) {
+                    processPayment();
+                }
+            }
+        });
+
+        // Add some demo animations
+        setTimeout(() => {
+            showNotification('💖 Welcome to Pink Templates Store! Add funds to start purchasing.');
+        }, 1000);
+
+        // Simulate real-time price updates (optional feature)
+        setInterval(() => {
+            // Randomly fluctuate template prices by small amounts (±$2)
+            templates.forEach(template => {
+                if (!template.purchased && Math.random() > 0.95) {
+                    const change = (Math.random() - 0.5) * 4; // -$2 to +$2
+                    template.price = Math.max(19.99, Math.round((template.price + change) * 100) / 100);
+                }
+            });
+            
+            // Re-render if any prices changed
+            if (Math.random() > 0.95) {
+                renderTemplates();
+            }
+        }, 10000); // Check every 10 seconds
+
+        // Security features
+        let failedPaymentAttempts = 0;
+        const originalProcessPayment = processPayment;
+        
+        processPayment = async function() {
+            if (failedPaymentAttempts >= 3) {
+                showMessage('error', '🚫 Too many failed attempts. Please wait 5 minutes.');
+                return;
+            }
+            
+            const result = await originalProcessPayment();
+            
+            if (!result) {
+                failedPaymentAttempts++;
+                if (failedPaymentAttempts >= 3) {
+                    setTimeout(() => {
+                        failedPaymentAttempts = 0;
+                    }, 300000); // 5 minutes
+                }
+            } else {
+                failedPaymentAttempts = 0;
+            }
+        };
+
+        // Add CSS animations
+        const additionalStyles = document.createElement('style');
+        additionalStyles.textContent = `
+            @keyframes slideUp {
+                from { opacity: 1; transform: translateX(-50%) translateY(0); }
+                to { opacity: 0; transform: translateX(-50%) translateY(-100%); }
+            }
+            
+            .payment-btn:not(:disabled):active {
+                transform: translateY(0px);
+            }
+            
+            .template-card:hover .template-preview {
+                transform: scale(1.05);
+            }
+            
+            .floating-element:nth-child(2) { animation-delay: -2s; }
+            .floating-element:nth-child(3) { animation-delay: -4s; }
+            .floating-element:nth-child(4) { animation-delay: -6s; }
+        `;
+        document.head.appendChild(additionalStyles);
+    </script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Live Projects 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-pink: #ffb3d9;
+            --soft-pink: #ffe4f0;
+            --light-pink: #fff0f8;
+            --accent-pink: #ff80cc;
+            --dark-pink: #cc5599;
+            --white: #ffffff;
+            --shadow: rgba(255, 179, 217, 0.3);
+            --text-dark: #4a4a4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--soft-pink) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            color: var(--accent-pink);
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Security overlay */
+        .security-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .security-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .auth-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px var(--shadow);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .auth-container h2 {
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 10px var(--shadow);
+        }
+
+        .auth-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px var(--shadow);
+        }
+
+        .error-msg {
+            color: #ff4757;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark-pink);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px var(--shadow);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-pink);
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: var(--dark-pink);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary-pink);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        /* Projects container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid var(--soft-pink);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px var(--shadow);
+            border-color: var(--accent-pink);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, var(--soft-pink), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .project-card:hover::before {
+            animation: shimmer 1s ease-in-out;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); opacity: 0; }
+            50% { opacity: 0.3; }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-pink);
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-live {
+            background: linear-gradient(135deg, #2ed573, #1e90ff);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .status-development {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+            color: white;
+        }
+
+        .status-planning {
+            background: linear-gradient(135deg, #ffa726, #ff7043);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(46, 213, 115, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
+        }
+
+        .project-description {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech-tag {
+            background: var(--soft-pink);
+            color: var(--dark-pink);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--primary-pink);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-link {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .project-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        /* Add project form */
+        .add-project-form {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px var(--shadow);
+            margin-bottom: 30px;
+            border: 2px solid var(--soft-pink);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-pink);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 10px var(--shadow);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        /* Security indicator */
+        .security-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark-pink);
+            z-index: 100;
+        }
+
+        .security-dot {
+            width: 10px;
+            height: 10px;
+            background: #2ed573;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Logout button */
+        .logout-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            border: 2px solid var(--primary-pink);
+            color: var(--dark-pink);
+            padding: 10px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .logout-btn:hover {
+            background: var(--primary-pink);
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .nav {
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            
+            .project-links {
+                flex-direction: column;
+            }
+        }
+
+        /* Hide content initially */
+        .main-content {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="heart" style="top: 10%; left: 5%;">💖</div>
+    <div class="heart" style="top: 20%; right: 8%; animation-delay: -1s;">💕</div>
+    <div class="heart" style="top: 60%; left: 3%; animation-delay: -2s;">💗</div>
+    <div class="heart" style="bottom: 15%; right: 5%; animation-delay: -3s;">💓</div>
+    <div class="heart" style="top: 40%; right: 15%; animation-delay: -4s;">💖</div>
+
+    <!-- Security Overlay -->
+    <div class="security-overlay" id="securityOverlay">
+        <div class="auth-container">
+            <h2>🔐 Secure Access Required</h2>
+            <p>Please enter the access code to view projects</p>
+            <input type="password" class="auth-input" id="accessCode" placeholder="Enter access code">
+            <button class="auth-btn" onclick="authenticate()">🚀 Access Projects</button>
+            <div class="error-msg" id="errorMsg"></div>
+        </div>
+    </div>
+
+    <!-- Security Indicator -->
+    <div class="security-indicator">
+        <div class="security-dot"></div>
+        Protected
+    </div>
+
+    <!-- Logout Button -->
+    <button class="logout-btn" onclick="logout()">🔓 Logout</button>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="header">
+            <h1>✨ My Live Projects ✨</h1>
+            <p>Building amazing things with love and creativity 💕</p>
+        </div>
+
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="nav-btn active" onclick="filterProjects('all')">🌟 All Projects</a>
+                <a href="#" class="nav-btn" onclick="filterProjects('live')">🚀 Live</a>
+                <a href="#" class="nav-btn" onclick="filterProjects('development')">⚡ In Development</a>
+                <a href="#" class="nav-btn" onclick="filterProjects('planning')">📋 Planning</a>
+            </nav>
+
+            <!-- Add Project Form -->
+            <div class="add-project-form">
+                <h3 style="color: var(--dark-pink); margin-bottom: 20px;">✨ Add New Project</h3>
+                <div class="form-group">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-input" id="projectName" placeholder="Enter project name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-textarea" id="projectDescription" placeholder="Describe your project..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" id="projectStatus">
+                        <option value="planning">📋 Planning</option>
+                        <option value="development">⚡ In Development</option>
+                        <option value="live">🚀 Live</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Technologies (comma separated)</label>
+                    <input type="text" class="form-input" id="projectTech" placeholder="React, Node.js, MongoDB...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Live URL</label>
+                    <input type="url" class="form-input" id="projectUrl" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">GitHub URL</label>
+                    <input type="url" class="form-input" id="projectGithub" placeholder="https://github.com/...">
+                </div>
+                <button class="add-btn" onclick="addProject()">💖 Add Project</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Sample projects will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security system
+        const ACCESS_CODE = "SZpkPJE8ihKfG59C";
+        let isAuthenticated = false;
+        let currentFilter = 'all';
+
+        // Sample projects data
+        let projects = [
+            {
+                id: 1,
+                name: "cute little calculator",
+                description: "A cute calculator for ",
+                status: "live",
+                technologies: ["html, css, javascript "],
+                liveUrl: "https://phobia33729.github.io/cute-calculator/",
+                githubUrl: "accessdenied.html"
+            },
+            {
+                id: 2,
+                name: "Task Management App",
+                description: "A collaborative task management application with real-time updates and team features.",
+                status: "development",
+                technologies: ["Vue.js", "Express", "Socket.io", "PostgreSQL"],
+                liveUrl: "accessdenied.html",
+                githubUrl: "accessdenied.html"
+            },
+            {
+                id: 3,
+                name: "Weather Dashboard",
+                description: "A beautiful weather dashboard with forecasts, charts, and location-based services.",
+                status: "live",
+                technologies: ["HTML", "CSS", "JavaScript", "Weather API"],
+                liveUrl: "accessdenied.html",
+                githubUrl: "accessdenied.html"
+            },
+            {
+                id: 4,
+                name: "Social Media Platform",
+                description: "A modern social media platform with real-time messaging and content sharing.",
+                status: "planning",
+                technologies: ["React Native", "Firebase", "Redux"],
+                liveUrl: "accessdenied.html",
+                githubUrl: "accessdenied.html"
+            }
+        ];
+
+        // Authentication function
+        function authenticate() {
+            const inputCode = document.getElementById('accessCode').value;
+            const errorMsg = document.getElementById('errorMsg');
+            
+            if (inputCode === ACCESS_CODE) {
+                isAuthenticated = true;
+                document.getElementById('securityOverlay').classList.add('hidden');
+                document.getElementById('mainContent').classList.add('visible');
+                renderProjects();
+                errorMsg.textContent = '';
+            } else {
+                errorMsg.textContent = '❌ Invalid access code. Try again!';
+                document.getElementById('accessCode').value = '';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            isAuthenticated = false;
+            document.getElementById('securityOverlay').classList.remove('hidden');
+            document.getElementById('mainContent').classList.remove('visible');
+            document.getElementById('accessCode').value = '';
+            document.getElementById('errorMsg').textContent = '';
+        }
+
+        // Enter key authentication
+        document.getElementById('accessCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                authenticate();
+            }
+        });
+
+        // Filter projects
+        function filterProjects(status) {
+            currentFilter = status;
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderProjects();
+        }
+
+        // Render projects
+        function renderProjects() {
+            if (!isAuthenticated) return;
+            
+            const grid = document.getElementById('projectsGrid');
+            const filteredProjects = currentFilter === 'all' 
+                ? projects 
+                : projects.filter(project => project.status === currentFilter);
+            
+            grid.innerHTML = filteredProjects.map(project => `
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">${project.name}</h3>
+                        <span class="status-badge status-${project.status}">
+                            ${project.status === 'live' ? '🚀 Live' : 
+                              project.status === 'development' ? '⚡ Development' : '📋 Planning'}
+                        </span>
+                    </div>
+                    <p class="project-description">${project.description}</p>
+                    <div class="project-tech">
+                        ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                    </div>
+                    <div class="project-links">
+                        ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" class="project-link">🌐 Live Demo</a>` : ''}
+                        ${project.githubUrl ? `<a href="${project.githubUrl}" target="_blank" class="project-link">📱 GitHub</a>` : ''}
+                        <button class="project-link" onclick="deleteProject(${project.id})" style="background: #ff4757;">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add new project
+        function addProject() {
+            const name = document.getElementById('projectName').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            const status = document.getElementById('projectStatus').value;
+            const tech = document.getElementById('projectTech').value.trim();
+            const liveUrl = document.getElementById('projectUrl').value.trim();
+            const githubUrl = document.getElementById('projectGithub').value.trim();
+
+            if (!name || !description) {
+                alert('Please fill in the required fields (Name and Description)');
+                return;
+            }
+
+            const newProject = {
+                id: Date.now(),
+                name: name,
+                description: description,
+                status: status,
+                technologies: tech ? tech.split(',').map(t => t.trim()) : [],
+                liveUrl: liveUrl,
+                githubUrl: githubUrl
+            };
+
+            projects.unshift(newProject);
+            
+            // Clear form
+            document.getElementById('projectName').value = '';
+            document.getElementById('projectDescription').value = '';
+            document.getElementById('projectStatus').value = 'planning';
+            document.getElementById('projectTech').value = '';
+            document.getElementById('projectUrl').value = '';
+            document.getElementById('projectGithub').value = '';
+
+            renderProjects();
+        }
+
+        // Delete project
+        function deleteProject(id) {
+            if (confirm('Are you sure you want to delete this project? 🥺')) {
+                projects = projects.filter(project => project.id !== id);
+                renderProjects();
+            }
+        }
+
+        // Initialize hearts animation
+        function animateHearts() {
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach((heart, index) => {
+                heart.style.animationDelay = `${index * -1}s`;
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            animateHearts();
+            
+            // Auto-focus on access code input
+            document.getElementById('accessCode').focus();
+        });
+
+        // Add some security measures
+        let failedAttempts = 0;
+        const originalAuthenticate = authenticate;
+        
+        authenticate = function() {
+            const inputCode = document.getElementById('accessCode').value;
+            
+            if (inputCode !== ACCESS_CODE) {
+                failedAttempts++;
+                if (failedAttempts >= 3) {
+                    document.getElementById('errorMsg').textContent = '🚫 Too many failed attempts. Please wait...';
+                    document.getElementById('accessCode').disabled = true;
+                    document.querySelector('.auth-btn').disabled = true;
+                    
+                    setTimeout(() => {
+                        failedAttempts = 0;
+                        document.getElementById('accessCode').disabled = false;
+                        document.querySelector('.auth-btn').disabled = false;
+                        document.getElementById('errorMsg').textContent = '';
+                    }, 10000);
+                    return;
+                }
+            }
+            
+            originalAuthenticate();
+        };
+
+        // Disable right-click context menu for basic protection
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Disable F12, Ctrl+Shift+I, Ctrl+U
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
